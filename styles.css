@@ -1,0 +1,945 @@
+/* ========================================
+   EL CORPUS VITAE - GOTHIC ANATOMY STYLES
+   Inspired by Frankenstein and Victorian Science
+   ======================================== */
+
+:root {
+    --primary-dark: #0a0a0a;
+    --secondary-dark: #1a1a1a;
+    --accent-blood: #8B0000;
+    --accent-electric: #00CED1;
+    --accent-gold: #FFD700;
+    --accent-bone: #F5DEB3;
+    --text-primary: #E0E0E0;
+    --text-secondary: #B0B0B0;
+    --border-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background effects */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.03) 2px,
+            rgba(255, 255, 255, 0.03) 4px
+        );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lightning-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.lightning-effect.active {
+    opacity: 1;
+    background: rgba(0, 206, 209, 0.3);
+    box-shadow: inset 0 0 100px rgba(0, 206, 209, 0.5);
+}
+
+/* Header */
+header {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+    border-bottom: 3px solid var(--accent-electric);
+    box-shadow: 0 5px 20px rgba(0, 206, 209, 0.3);
+    padding: 2rem 0;
+    position: relative;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--accent-electric);
+    text-shadow: 
+        0 0 10px rgba(0, 206, 209, 0.8),
+        0 0 20px rgba(0, 206, 209, 0.6),
+        0 0 30px rgba(0, 206, 209, 0.4);
+    letter-spacing: 3px;
+    margin-bottom: 0.5rem;
+    animation: flicker 4s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+    51% { opacity: 1; }
+    52% { opacity: 0.97; }
+    53% { opacity: 1; }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    font-style: italic;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Navigation */
+.navigation {
+    background: var(--secondary-dark);
+    border-bottom: 2px solid var(--accent-blood);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.navigation ul {
+    max-width: 1200px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.navigation li {
+    margin: 0;
+}
+
+.navigation a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+    font-size: 0.95rem;
+}
+
+.navigation a:hover {
+    background: rgba(139, 0, 0, 0.2);
+    color: var(--accent-electric);
+    border-bottom-color: var(--accent-electric);
+}
+
+.navigation a.active {
+    background: rgba(0, 206, 209, 0.1);
+    color: var(--accent-electric);
+    border-bottom-color: var(--accent-electric);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Sections */
+section {
+    margin-bottom: 3rem;
+}
+
+.system-hero,
+.hero-section {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(0, 206, 209, 0.1));
+    border: 2px solid var(--accent-electric);
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 
+        0 0 20px rgba(0, 206, 209, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.system-hero h2,
+.hero-section h2 {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.hero-quote {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--accent-bone);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quote-author {
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Content boxes */
+.content-box {
+    background: rgba(26, 26, 26, 0.8);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.content-box.dark {
+    background: rgba(10, 10, 10, 0.9);
+    border-color: var(--accent-blood);
+}
+
+.content-box.warning {
+    background: rgba(139, 0, 0, 0.1);
+    border: 2px solid var(--accent-blood);
+    border-left-width: 5px;
+}
+
+.content-box h3 {
+    color: var(--accent-electric);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent-electric);
+    padding-bottom: 0.5rem;
+}
+
+.content-box h4 {
+    color: var(--accent-gold);
+    font-size: 1.5rem;
+    margin: 1.5rem 0 1rem 0;
+}
+
+.content-box h5 {
+    color: var(--accent-bone);
+    font-size: 1.2rem;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.content-box p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.content-box ul,
+.content-box ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.content-box li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* Feature list */
+.feature-list {
+    background: rgba(0, 206, 209, 0.05);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-electric);
+}
+
+.feature-list li {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+/* Grids */
+.stats-grid,
+.systems-grid,
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.stat-card,
+.system-card,
+.detail-card {
+    background: rgba(0, 206, 209, 0.1);
+    border: 2px solid var(--accent-electric);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stat-card:hover,
+.system-card:hover,
+.detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 206, 209, 0.3);
+    border-color: var(--accent-gold);
+}
+
+.system-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Philosophy section */
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.philosophy-card {
+    background: rgba(139, 0, 0, 0.2);
+    border: 2px solid var(--accent-blood);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.philosophy-card h4 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+/* Frankenstein notes */
+.frankenstein-note {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+    border-left: 5px solid var(--accent-gold);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 5px;
+    font-style: italic;
+    position: relative;
+}
+
+.frankenstein-note::before {
+    content: '📜';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 1.5rem;
+}
+
+.frankenstein-note.small {
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Two column layout */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.column {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* Anatomy facts */
+.anatomy-fact {
+    background: rgba(0, 206, 209, 0.1);
+    border-left: 4px solid var(--accent-electric);
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+}
+
+/* Blood composition */
+.blood-composition {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.blood-component {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-blood);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.blood-component h5 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+/* Timelines */
+.death-timeline,
+.cardiac-cycle,
+.brain-death-timeline {
+    margin: 2rem 0;
+}
+
+.timeline-event,
+.cycle-phase,
+.death-stage {
+    background: rgba(0, 0, 0, 0.5);
+    border-left: 4px solid var(--accent-blood);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    position: relative;
+}
+
+.timeline-event h4,
+.cycle-phase h4,
+.death-stage h5 {
+    color: var(--accent-electric);
+    margin-bottom: 0.5rem;
+}
+
+/* Process steps */
+.synapse-process,
+.contraction-mechanism {
+    margin: 2rem 0;
+}
+
+.process-step,
+.contraction-step {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.step-number,
+.step-num {
+    background: var(--accent-electric);
+    color: var(--primary-dark);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-content h5 {
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+/* Neurotransmitter boxes */
+.neurotransmitter-box {
+    background: rgba(0, 206, 209, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+}
+
+.neurotransmitter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.nt-card {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--accent-electric);
+    padding: 1rem;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.nt-card h5 {
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+/* Brain sections */
+.brain-divisions {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.brain-section {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-electric);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.detail-box {
+    background: rgba(0, 206, 209, 0.1);
+    border-left: 3px solid var(--accent-electric);
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+}
+
+.detail-box.warning {
+    background: rgba(139, 0, 0, 0.2);
+    border-left-color: var(--accent-blood);
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.gallery-item {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-electric);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 206, 209, 0.4);
+}
+
+.anatomy-illustration {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anatomy-illustration svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.gallery-caption {
+    padding: 1.5rem;
+    background: rgba(26, 26, 26, 0.9);
+}
+
+.gallery-caption h4 {
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+/* Warning sections */
+.warning-section {
+    margin: 3rem 0;
+}
+
+.warning-quote,
+.warning-emphasis {
+    color: var(--accent-gold);
+    font-style: italic;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Reanimation specific */
+.reanimation-principles {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.principle {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent-blood);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.principle-note,
+.principle-emphasis {
+    background: rgba(0, 206, 209, 0.1);
+    border-left: 4px solid var(--accent-electric);
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+}
+
+.frankenstein-techniques {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.technique {
+    background: rgba(139, 0, 0, 0.1);
+    border: 2px solid var(--accent-blood);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.technique-details {
+    margin: 1.5rem 0;
+}
+
+.chemistry-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.chemical-card {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--accent-electric);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.chemical-card h4 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.reanimation-protocol {
+    margin: 2rem 0;
+}
+
+.protocol-step {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--accent-electric);
+}
+
+.step-time {
+    background: var(--accent-blood);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    min-width: 100px;
+    text-align: center;
+    height: fit-content;
+}
+
+.step-action {
+    flex: 1;
+}
+
+.step-action h5 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.future-tech {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.tech-card {
+    background: rgba(0, 206, 209, 0.1);
+    border: 2px solid var(--accent-electric);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.tech-card h4 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+/* Ethics section */
+.ethics-section {
+    margin: 2rem 0;
+}
+
+.ethical-questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.question {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--accent-blood);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.question h4 {
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+.frankenstein-final-warning {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+    border: 3px solid var(--accent-blood);
+    padding: 2rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+}
+
+.frankenstein-final-warning h4 {
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.final-quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 1rem 0;
+    color: var(--accent-bone);
+}
+
+/* Diary entries */
+.frankenstein-final-notes {
+    background: rgba(139, 0, 0, 0.2);
+    border: 3px solid var(--accent-gold);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.note-intro {
+    color: var(--accent-gold);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.diary-entry {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--accent-gold);
+}
+
+.diary-text {
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.final-wisdom {
+    color: var(--accent-gold);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.diary-signature {
+    text-align: right;
+    margin-top: 2rem;
+    color: var(--accent-gold);
+    font-style: italic;
+}
+
+/* Navigation links */
+.navigation-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 3rem 0;
+}
+
+.nav-button {
+    background: linear-gradient(135deg, var(--accent-blood), var(--accent-electric));
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    flex: 1;
+    text-align: center;
+}
+
+.nav-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 206, 209, 0.5);
+    border-color: var(--accent-gold);
+}
+
+/* Footer */
+footer {
+    background: var(--primary-dark);
+    border-top: 3px solid var(--accent-electric);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 4rem;
+    box-shadow: 0 -5px 20px rgba(0, 206, 209, 0.3);
+}
+
+footer p {
+    color: var(--text-secondary);
+    margin: 0.5rem 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .navigation ul {
+        flex-direction: column;
+    }
+    
+    .navigation a {
+        padding: 0.8rem 1rem;
+    }
+    
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid,
+    .systems-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .navigation-links {
+        flex-direction: column;
+    }
+    
+    .protocol-step {
+        flex-direction: column;
+    }
+    
+    .step-time {
+        width: 100%;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .navigation,
+    .navigation-links,
+    footer {
+        display: none;
+    }
+    
+    .content-box {
+        border: 1px solid black;
+        page-break-inside: avoid;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-dark: #000;
+        --text-primary: #fff;
+        --accent-electric: #0ff;
+        --accent-gold: #ff0;
+    }
+}
